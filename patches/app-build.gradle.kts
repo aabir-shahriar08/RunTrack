@@ -23,13 +23,11 @@ android {
 }
 
 dependencies {
-    // Use the stable Compose 1.11.x line, which is compatible with API 36.
-    // Compose 1.12.x and newer require a not-yet-installable API 37 platform here.
+    // Compose 1.11.1 and Core 1.18.0 are compatible with Android API 36.
     val composeBom = platform("androidx.compose:compose-bom:2026.05.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
-    // Keep Activity's transitive Core dependency and Lifecycle aligned to API 36.
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.core:core-ktx:1.18.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.9.4")
@@ -39,7 +37,6 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.ui:ui-text-google-fonts")
     implementation("androidx.compose.material3:material3")
     implementation("androidx.compose.material:material-icons-extended")
     debugImplementation("androidx.compose.ui:ui-tooling")
