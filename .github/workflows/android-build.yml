@@ -24,7 +24,7 @@ jobs:
           cp patches/RunDatabase.kt RunTrack_Native/app/src/main/java/com/abir/runtrack/data/RunDatabase.kt
           cp patches/RunTrackTheme.kt RunTrack_Native/app/src/main/java/com/abir/runtrack/ui/RunTrackTheme.kt
           cp patches/app-build.gradle.kts RunTrack_Native/app/build.gradle.kts
-          sed -i '/import androidx.compose.ui.text.googlefonts.GoogleFont/d' RunTrack_Native/app/src/main/java/com/abir/runtrack/MainActivity.kt
+          sed -i '/androidx.compose.ui.text.googlefonts/d' RunTrack_Native/app/src/main/java/com/abir/runtrack/MainActivity.kt
 
       - name: Add the selected Manrope font and its license
         run: |
