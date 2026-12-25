@@ -1,14 +1,15 @@
 package com.abir.runtrack.ui
 
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Typography
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.text.googlefonts.Font
+import androidx.compose.ui.text.googlefonts.GoogleFont
 
 private val RunTrackColors = darkColorScheme(
     primary = Color(0xFFB8FF4A),
@@ -20,8 +21,8 @@ private val RunTrackColors = darkColorScheme(
     onSurface = Color(0xFFF0F6EE)
 )
 
-// The chosen Manrope family is downloaded through Android's Google Fonts
-// provider when online and then cached by the platform. System Sans is fallback.
+// Manrope is applied through Material 3's public LocalTextStyle API.
+// This avoids relying on the internal Typography constructor.
 private val Manrope = FontFamily(
     Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.Normal),
     Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.Medium),
@@ -32,9 +33,10 @@ private val Manrope = FontFamily(
 
 @Composable
 fun RunTrackTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = RunTrackColors,
-        typography = Typography(fontFamily = Manrope),
-        content = content
-    )
+    MaterialTheme(colorScheme = RunTrackColors) {
+        ProvideTextStyle(
+            value = LocalTextStyle.current.copy(fontFamily = Manrope),
+            content = content
+        )
+    }
 }
