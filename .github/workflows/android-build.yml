@@ -24,6 +24,16 @@ jobs:
           cp patches/RunDatabase.kt RunTrack_Native/app/src/main/java/com/abir/runtrack/data/RunDatabase.kt
           cp patches/RunTrackTheme.kt RunTrack_Native/app/src/main/java/com/abir/runtrack/ui/RunTrackTheme.kt
           cp patches/app-build.gradle.kts RunTrack_Native/app/build.gradle.kts
+          sed -i '/import androidx.compose.ui.text.googlefonts.GoogleFont/d' RunTrack_Native/app/src/main/java/com/abir/runtrack/MainActivity.kt
+
+      - name: Add the selected Manrope font and its license
+        run: |
+          mkdir -p RunTrack_Native/app/src/main/res/font
+          mkdir -p RunTrack_Native/app/src/main/res/raw
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/Manrope%5Bwght%5D.ttf" -o RunTrack_Native/app/src/main/res/font/manrope_variable.ttf
+          curl -fL --retry 3 --retry-delay 2 "https://raw.githubusercontent.com/google/fonts/main/ofl/manrope/OFL.txt" -o RunTrack_Native/app/src/main/res/raw/manrope_license.txt
+          test -s RunTrack_Native/app/src/main/res/font/manrope_variable.ttf
+          test -s RunTrack_Native/app/src/main/res/raw/manrope_license.txt
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
