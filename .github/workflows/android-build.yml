@@ -19,7 +19,7 @@ jobs:
       - name: Extract RunTrack source archive
         run: unzip -q RunTrack_Native_Source.zip -d .
 
-      - name: Apply Kotlin and Android SDK compatibility fixes
+      - name: Apply Kotlin and Gradle compatibility fixes
         run: |
           cp patches/RunDatabase.kt RunTrack_Native/app/src/main/java/com/abir/runtrack/data/RunDatabase.kt
           cp patches/RunTrackTheme.kt RunTrack_Native/app/src/main/java/com/abir/runtrack/ui/RunTrackTheme.kt
@@ -44,7 +44,12 @@ jobs:
       - name: Install Android SDK packages
         run: |
           yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-37" "build-tools;36.0.0"
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Verify Android SDK packages
+        run: |
+          test -d "$ANDROID_SDK_ROOT/platforms/android-36"
+          test -d "$ANDROID_SDK_ROOT/build-tools/36.0.0"
 
       - name: Build debug APK
         run: gradle --no-daemon -p RunTrack_Native clean :app:assembleDebug
