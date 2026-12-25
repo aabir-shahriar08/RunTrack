@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "com.abir.runtrack"
-    compileSdk = 37
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.abir.runtrack"
@@ -23,7 +23,9 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2026.09.00")
+    // Compose BOM 2026.05.00 pins Compose 1.11.1, before Compose 1.12
+    // raised its compileSdk requirement to API 37. Keep CI on API 36.
+    val composeBom = platform("androidx.compose:compose-bom:2026.05.00")
     implementation(composeBom)
     androidTestImplementation(composeBom)
 
