@@ -1,15 +1,15 @@
 package com.abir.runtrack.ui
 
+import com.abir.runtrack.R
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.googlefonts.Font
-import androidx.compose.ui.text.googlefonts.GoogleFont
 
 private val RunTrackColors = darkColorScheme(
     primary = Color(0xFFB8FF4A),
@@ -21,14 +21,14 @@ private val RunTrackColors = darkColorScheme(
     onSurface = Color(0xFFF0F6EE)
 )
 
-// Manrope is applied through Material 3's public LocalTextStyle API.
-// This avoids relying on the internal Typography constructor.
+// Manrope is downloaded during the APK build and packaged as an Android font
+// resource, so it works offline and does not need Google Play font-provider APIs.
 private val Manrope = FontFamily(
-    Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.Normal),
-    Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.Medium),
-    Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.SemiBold),
-    Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.Bold),
-    Font(googleFont = GoogleFont("Manrope"), weight = FontWeight.ExtraBold)
+    Font(R.font.manrope_variable, weight = FontWeight.Normal),
+    Font(R.font.manrope_variable, weight = FontWeight.Medium),
+    Font(R.font.manrope_variable, weight = FontWeight.SemiBold),
+    Font(R.font.manrope_variable, weight = FontWeight.Bold),
+    Font(R.font.manrope_variable, weight = FontWeight.ExtraBold)
 )
 
 @Composable
